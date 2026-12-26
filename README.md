@@ -125,3 +125,5 @@ Chen, D. (2015). *Online Retail* [Dataset]. UCI Machine Learning Repository. [DO
 The included CSV adapts the original data by selecting four markets and twelve full months, excluding cancelled/nonpositive and nonstandard lines, removing exact duplicates, normalizing product descriptions and aggregating by month, country and product. No customer identifiers are retained.
 
 See [dataset source and cleaning methodology](examples/InsightFlow_Real_Retail_Sales_Source.txt) for the full attribution, scope, exclusions and reconciliation totals.
+
+Data source: UCI Online Retail dataset (CC BY 4.0 license).
