@@ -1,0 +1,16 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {parseCSV,clean,sample,stats,groups,makeCSV,planQuestion,validatePlan,answerPlan} from '../src/engine.js';
+const d=clean(parseCSV('Region,Revenue,Units\nNorth,100,2\nSouth,200,4\nNorth,100,2\nSouth,,1\n,,\n'));
+test('CSV quoted comma, newline and escaped quote',()=>assert.deepEqual(parseCSV('A,B\r\n"x,y","one""two\nthree"'),[['A','B'],['x,y','one"two\nthree']]));
+test('CSV invalid quote',()=>assert.throws(()=>parseCSV('A\n"missing'),/Unclosed/));
+test('cleaning removes only exact duplicates and blank rows, preserves missing',()=>{assert.equal(d.rows.length,3);assert.equal(d.quality.duplicates,1);assert.equal(d.quality.empty,1);assert.equal(d.quality.missing,1);assert.deepEqual(d.numeric,['Revenue','Units']);assert.equal(d.rows[2].Revenue,'')});
+test('calculations use nonmissing values',()=>assert.deepEqual(stats(d.rows,'Revenue'),{count:3,valid:2,total:300,average:150,min:100,max:200}));
+test('grouped totals',()=>assert.deepEqual(groups(d.rows,'Revenue','Region'),[{name:'North',value:100},{name:'South',value:200}]));
+test('question to verified group plan',()=>{let p=planQuestion('Which region has the highest revenue?',d,'Revenue','Region');assert.equal(p.op,'group_top');assert.match(answerPlan(p,d,d.rows),/South.*200/)});
+test('filters affect answers',()=>assert.match(answerPlan({op:'total',metric:'Revenue'},d,d.rows.filter(r=>r.Region==='North')),/100/));
+test('reject unknown plan columns',()=>assert.equal(validatePlan({op:'total',metric:'Secret'},d),false));
+test('unsupported question returns no plan',()=>assert.equal(planQuestion('What will sales be next year?',d,'Revenue','Region'),null));
+test('CSV export protects formula-like strings',()=>assert.match(makeCSV(['A'],[{A:'=2+2'}]),/'=2\+2/));
+test('sample is synthetic, useful and contains one duplicate',()=>{const s=clean(sample());assert.equal(s.rows.length,192);assert.equal(s.quality.duplicates,1);assert.ok(s.dates.includes('Date'));assert.ok(s.numeric.includes('Revenue'))});
+test('malformed extra columns rejected',()=>assert.throws(()=>clean([['A'],['1','2']]),/more fields/));

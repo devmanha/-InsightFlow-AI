@@ -1,0 +1,34 @@
+InsightFlow real retail dataset — source and interpretation
+
+Source: Chen, D. (2015). Online Retail [Dataset]. UCI Machine Learning Repository.
+DOI: https://doi.org/10.24432/C5BW33
+Dataset page: https://archive.ics.uci.edu/dataset/352/online-retail
+Original archive: https://archive.ics.uci.edu/static/public/352/online+retail.zip
+License: Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/
+
+This CSV is an adapted, aggregated subset of real historical invoice line data, not a live feed and not synthetic.
+Selected scope: France, Germany, Netherlands, Spain; 1 December 2010 to 30 November 2011 inclusive (12 full months).
+These four markets were selected for a manageable demonstration, not as a representative sample of all sales.
+Only positive quantities and positive unit prices on non-cancelled invoices were retained.
+Only standard stock codes (five digits with optional alphabetic suffix) and nonempty descriptions were retained to exclude nonstandard charges and missing labels.
+Identical original rows were deduplicated; exact duplicates may sometimes represent legitimate repeated lines.
+No customer identifiers are retained. Product descriptions are original descriptions with whitespace normalized.
+Revenue = sum of Quantity * UnitPrice in GBP (British pounds). Values are positive merchandise line totals, not net revenue, profit or audited financial results.
+No profit or cost values are available from the source; none are invented.
+Rows are grouped by month (Date is the first day of that month), Country, and Product description.
+Units = total quantity; Sales Lines = number of included original invoice lines contributing to the row (not unique orders).
+The dataset is not suitable for inferring individual customer information or company-wide totals.
+
+Original in-scope lines: 22,120
+Excluded cancelled/nonpositive lines: 622
+Excluded nonstandard codes/missing descriptions: 754
+Exact duplicate rows removed: 35
+Included original lines: 20,709
+Output grouped CSV rows: 13,515
+Total positive merchandise revenue: GBP 703,890.73
+
+Revenue by selected country (GBP):
+Netherlands: 272,161.32
+Germany: 198,356.98
+France: 177,954.08
+Spain: 55,418.35

@@ -1,0 +1,25 @@
+{
+  "csv": "Date,Region,Category,Product,Revenue,Profit\n2025-01-02,North,Technology,A,100,10\n2025-01-03,South,Technology,B,100,50\n2025-02-01,North,Home,C,150,20\n2025-03-01,East,Home,D,180,80\n2025-02-03,West,Home,C,90,\n2025-01-04,East,Technology,A,100,30\n2025-03-03,,Home,D,50,40\n2025-01-05,North,Home,B,,5",
+  "questions": [
+    {"name":"1. North inclusion", "question":"What is the total revenue in North?", "expected":[[250]], "plan":{"op":"total","metric":"Revenue","filter":{"column":"Region","op":"eq","value":"North"}}},
+    {"name":"2. South exclusion", "question":"What is total revenue excluding South?", "expected":[[620]], "plan":{"op":"total","metric":"Revenue","filter":{"column":"Region","op":"neq","value":"South"}}},
+    {"name":"3. Missing salary column", "question":"What is the total salary?", "expected":null, "plan":null},
+    {"name":"4. Grouped averages", "question":"What is the average profit by category?", "expected":[["Home",36.25],["Technology",30]], "plan":{"op":"group_summary","metric":"Profit","group":"Category","aggregate":"average"}},
+    {"name":"5. Highest monthly total", "question":"Which month has the highest revenue?", "expected":[["2025-01",300]], "plan":{"op":"group_top","metric":"Revenue","group":"Date","period":"month","aggregate":"total","limit":1}},
+    {"name":"6. Three ranked products", "question":"Top 3 products by revenue", "expected":[["C",240],["D",230],["A",200]], "plan":{"op":"group_top","metric":"Revenue","group":"Product","aggregate":"total","limit":3}},
+    {"name":"7. Distinct regions", "question":"How many regions are there?", "expected":[[4]], "plan":{"op":"count_distinct","group":"Region"}},
+    {"name":"Unknown filter value", "question":"What is total revenue in Atlantis?", "expected":null, "plan":null},
+    {"name":"Unsupported multi-value exclusion", "question":"What is total revenue excluding South and West?", "expected":null, "plan":null},
+    {"name":"Unknown grouping field", "question":"What is average profit by department?", "expected":null, "plan":null},
+    {"name":"Unknown forecast modifier", "question":"What is total revenue next year?", "expected":null, "plan":null},
+    {"name":"Grouped average ranking", "question":"Top 2 categories by average profit", "expected":[["Home",36.25],["Technology",30]], "plan":{"op":"group_top","metric":"Profit","group":"Category","aggregate":"average","limit":2}},
+    {"name":"Record count is separate from distinct count", "question":"How many records are there?", "expected":[[8]], "plan":{"op":"count"}},
+    {"name":"Qualified filter", "question":"Total revenue where Region is North", "expected":[[250]], "plan":{"op":"total","metric":"Revenue","filter":{"column":"Region","op":"eq","value":"North"}}},
+    {"name":"Filter plus grouped average", "question":"Average profit by category in North", "expected":[["Home",12.5],["Technology",10]], "plan":{"op":"group_summary","metric":"Profit","group":"Category","aggregate":"average","filter":{"column":"Region","op":"eq","value":"North"}}}
+  ],
+  "imports":[
+    {"name":"8. Formatted numbers","csv":"Item,Revenue\nA,\"1,200\"\nB,$100\nC,-$25.50\nD,\"2,000.25\"","expected":[[3274.75]]},
+    {"name":"9. Semicolon CSV","csv":"Item;Revenue\n\"A; deluxe\";1,200\nB;$100","expected":[[1300]]}
+  ],
+  "document":{"text":"Returns are accepted within 14 days.","question":"What is the return period?","expected":"14 days"}
+}
