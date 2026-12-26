@@ -2,6 +2,10 @@
 
 A local-first business intelligence and AI analytics application built with React, TypeScript, FastAPI and SQLite. Explore spreadsheets, ask questions in natural language, inspect generated SQL and retrieve evidence from documents without requiring a cloud API key.
 
+## Dashboard preview
+
+![InsightFlow AI dashboard](dashboard.png)
+
 ## Features
 
 | Module | What it does |
